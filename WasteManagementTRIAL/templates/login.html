@@ -1,0 +1,523 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Login - AI Waste Management</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: white;
+        }
+
+        /* Navigation */
+        .navbar {
+            background: linear-gradient(to right, #1e3a8a, #1e40af, #2563eb);
+            padding: 1rem 3rem;
+            box-shadow: 0 10px 30px rgba(30, 58, 138, 0.3);
+        }
+
+        .navbar-inner {
+            max-width: 1400px;
+            margin: 0 auto;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .navbar-brand {
+            display: flex;
+            align-items: center;
+            gap: 0.75rem;
+            text-decoration: none;
+        }
+
+        .navbar-logo {
+            background: white;
+            padding: 0.5rem;
+            border-radius: 0.75rem;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            box-shadow: 0 4px 15px rgba(255, 255, 255, 0.3);
+        }
+
+            .navbar-logo svg {
+                width: 32px;
+                height: 32px;
+            }
+
+        .navbar-text {
+            color: white;
+        }
+
+            .navbar-text h1 {
+                font-size: 1.25rem;
+                font-weight: 700;
+                margin-bottom: 0.125rem;
+            }
+
+            .navbar-text p {
+                font-size: 0.75rem;
+                color: rgba(255, 255, 255, 0.8);
+            }
+
+        .nav-links {
+            display: flex;
+            gap: 1.5rem;
+            align-items: center;
+        }
+
+            .nav-links a {
+                color: white;
+                text-decoration: none;
+                font-weight: 600;
+                font-size: 1rem;
+                padding: 0.5rem 1rem;
+                border-radius: 0.5rem;
+                transition: all 0.3s;
+            }
+
+                .nav-links a:hover {
+                    background: rgba(255, 255, 255, 0.15);
+                }
+
+        .btn-nav-login {
+            background: white;
+            color: #1e3a8a;
+            padding: 0.625rem 1.5rem;
+            border-radius: 0.75rem;
+            border: none;
+            font-weight: 700;
+            cursor: pointer;
+            transition: all 0.3s;
+            text-decoration: none;
+            display: inline-block;
+            box-shadow: 0 4px 15px rgba(255, 255, 255, 0.3);
+        }
+
+            .btn-nav-login:hover {
+                background: #f3f4f6;
+            }
+
+        /* Login Page */
+        .login-page {
+            min-height: calc(100vh - 80px);
+            display: flex;
+            flex-direction: column;
+        }
+
+        /* Hero with buildings */
+        .login-hero {
+            background: linear-gradient(180deg, #7dd87d 0%, #5aa55a 100%);
+            padding: 3rem;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 400px;
+            position: relative;
+            overflow: hidden;
+        }
+
+            .login-hero::before {
+                content: '';
+                position: absolute;
+                top: -50%;
+                left: -50%;
+                width: 200%;
+                height: 200%;
+                background: radial-gradient(circle, rgba(255, 255, 255, 0.1) 0%, transparent 50%);
+                animation: rotate 20s linear infinite;
+            }
+
+        @keyframes rotate {
+            0% {
+                transform: rotate(0deg);
+            }
+
+            100% {
+                transform: rotate(360deg);
+            }
+        }
+
+        .buildings-container {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 2rem;
+            max-width: 1000px;
+            width: 100%;
+            align-items: flex-end;
+            height: 300px;
+            position: relative;
+            z-index: 2;
+        }
+
+        .building-card {
+            background: linear-gradient(to bottom, rgba(255, 255, 255, 0.4), rgba(255, 255, 255, 0.2));
+            border-radius: 20px 20px 0 0;
+            position: relative;
+            backdrop-filter: blur(10px);
+            box-shadow: 0 8px 30px rgba(0, 0, 0, 0.2);
+            animation: buildingFloat 3s ease-in-out infinite;
+        }
+
+            .building-card:nth-child(1) {
+                height: 220px;
+                animation-delay: 0s;
+            }
+
+            .building-card:nth-child(2) {
+                height: 280px;
+                animation-delay: 0.3s;
+            }
+
+            .building-card:nth-child(3) {
+                height: 250px;
+                animation-delay: 0.6s;
+            }
+
+            .building-card:nth-child(4) {
+                height: 200px;
+                animation-delay: 0.9s;
+            }
+
+        @keyframes buildingFloat {
+            0%, 100% {
+                transform: translateY(0);
+            }
+
+            50% {
+                transform: translateY(-10px);
+            }
+        }
+
+        .tree-icon {
+            position: absolute;
+            bottom: 0;
+            left: 60px;
+            z-index: 3;
+        }
+
+        .tree-circle {
+            width: 90px;
+            height: 90px;
+            background: radial-gradient(circle, #4a8f4a, #3a7a3a);
+            border-radius: 50%;
+            position: absolute;
+            bottom: 35px;
+            box-shadow: 0 8px 20px rgba(0, 0, 0, 0.2);
+        }
+
+        .tree-trunk {
+            width: 24px;
+            height: 55px;
+            background: linear-gradient(to bottom, #8B4513, #654321);
+            position: absolute;
+            bottom: 0;
+            left: 33px;
+            border-radius: 4px;
+        }
+
+        /* Login Form Section */
+        .login-form-section {
+            background: linear-gradient(to bottom right, #f9fafb, #dbeafe);
+            padding: 4rem 2rem;
+            display: flex;
+            justify-content: center;
+            flex: 1;
+        }
+
+        .login-form-container {
+            max-width: 480px;
+            width: 100%;
+        }
+
+        .login-header {
+            margin-bottom: 2.5rem;
+            text-align: center;
+        }
+
+        .login-icon {
+            background: linear-gradient(to bottom right, #3b82f6, #2563eb);
+            width: 80px;
+            height: 80px;
+            border-radius: 1.25rem;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto 1.5rem;
+            box-shadow: 0 8px 25px rgba(59, 130, 246, 0.3);
+        }
+
+            .login-icon svg {
+                width: 40px;
+                height: 40px;
+                color: white;
+            }
+
+        .login-header h2 {
+            font-size: 2.25rem;
+            color: #111827;
+            margin-bottom: 0.5rem;
+            font-weight: 700;
+        }
+
+        .login-header p {
+            color: #6b7280;
+            font-size: 1.125rem;
+        }
+
+        .login-form {
+            background: white;
+            padding: 2.5rem;
+            border-radius: 1.5rem;
+            box-shadow: 0 10px 40px rgba(0, 0, 0, 0.1);
+            border: 1px solid #e5e7eb;
+        }
+
+        .form-group {
+            margin-bottom: 1.75rem;
+        }
+
+            .form-group label {
+                display: block;
+                margin-bottom: 0.625rem;
+                color: #374151;
+                font-weight: 700;
+                font-size: 0.875rem;
+            }
+
+        .input-wrapper {
+            position: relative;
+        }
+
+        .input-icon {
+            position: absolute;
+            left: 1rem;
+            top: 50%;
+            transform: translateY(-50%);
+            color: #9ca3af;
+            width: 20px;
+            height: 20px;
+        }
+
+        .form-group input {
+            width: 100%;
+            padding: 1rem 1rem 1rem 3rem;
+            border: 2px solid #e5e7eb;
+            border-radius: 0.75rem;
+            font-size: 1rem;
+            transition: all 0.3s;
+            background: #f9fafb;
+        }
+
+            .form-group input:focus {
+                outline: none;
+                border-color: #3b82f6;
+                background: white;
+                box-shadow: 0 0 0 4px rgba(59, 130, 246, 0.1);
+            }
+
+        .btn-login {
+            width: 100%;
+            padding: 1.125rem;
+            background: linear-gradient(to right, #3b82f6, #2563eb);
+            color: white;
+            border: none;
+            border-radius: 0.75rem;
+            font-size: 1.125rem;
+            font-weight: 700;
+            cursor: pointer;
+            transition: all 0.3s;
+            box-shadow: 0 4px 15px rgba(59, 130, 246, 0.3);
+        }
+
+            .btn-login:hover {
+                transform: translateY(-2px);
+                box-shadow: 0 6px 20px rgba(59, 130, 246, 0.4);
+            }
+
+        .demo-credentials {
+            margin-top: 2rem;
+            padding: 1.75rem;
+            background: linear-gradient(to bottom right, #fef3c7, #fde68a);
+            border-radius: 1rem;
+            border: 1px solid #fbbf24;
+        }
+
+            .demo-credentials strong {
+                display: flex;
+                align-items: center;
+                gap: 0.5rem;
+                margin-bottom: 1rem;
+                color: #92400e;
+                font-size: 1.125rem;
+            }
+
+            .demo-credentials p {
+                color: #92400e;
+                margin-bottom: 0.625rem;
+                display: flex;
+                align-items: center;
+                gap: 0.5rem;
+            }
+
+            .demo-credentials code {
+                background: rgba(0, 0, 0, 0.1);
+                padding: 0.25rem 0.75rem;
+                border-radius: 0.5rem;
+                font-family: 'Courier New', monospace;
+                font-weight: 700;
+            }
+
+        .back-link {
+            text-align: center;
+            margin-top: 1.75rem;
+        }
+
+            .back-link a {
+                color: #3b82f6;
+                text-decoration: none;
+                font-weight: 700;
+                display: inline-flex;
+                align-items: center;
+                gap: 0.375rem;
+                transition: color 0.3s;
+            }
+
+                .back-link a:hover {
+                    color: #2563eb;
+                }
+
+        @media (max-width: 768px) {
+            .buildings-container {
+                gap: 1rem;
+            }
+
+            .login-hero {
+                min-height: 300px;
+            }
+
+            .navbar {
+                padding: 1rem;
+            }
+
+            .navbar-text h1 {
+                font-size: 1rem;
+            }
+
+            .navbar-text p {
+                display: none;
+            }
+        }
+    </style>
+</head>
+<body>
+    <nav class="navbar">
+        <div class="navbar-inner">
+            <a href="{{ url_for('index') }}" class="navbar-brand">
+                <div class="navbar-logo">
+                    <svg viewBox="0 0 32 32" fill="none" xmlns="http://www.w3.org/2000/svg">
+                        <path d="M16 8L8 12V20L16 24L24 20V12L16 8Z" fill="#1e3a8a" />
+                        <circle cx="16" cy="16" r="3" fill="#3b82f6" />
+                    </svg>
+                </div>
+                <div class="navbar-text">
+                    <h1>AI Waste Management</h1>
+                    <p>Smart Cities Solution</p>
+                </div>
+            </a>
+            <div class="nav-links">
+                <a href="{{ url_for('index') }}">Home</a>
+                <a href="{{ url_for('login') }}" class="btn-nav-login">Login</a>
+            </div>
+        </div>
+    </nav>
+
+    <div class="login-page">
+        <div class="login-hero">
+            <div class="buildings-container">
+                <div class="building-card"></div>
+                <div class="building-card"></div>
+                <div class="building-card"></div>
+                <div class="building-card"></div>
+            </div>
+            <div class="tree-icon">
+                <div class="tree-circle"></div>
+                <div class="tree-trunk"></div>
+            </div>
+        </div>
+
+        <div class="login-form-section">
+            <div class="login-form-container">
+                <div class="login-header">
+                    <div class="login-icon">
+                        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <rect x="3" y="11" width="18" height="11" rx="2" ry="2"></rect>
+                            <path d="M7 11V7a5 5 0 0 1 10 0v4"></path>
+                        </svg>
+                    </div>
+                    <h2>Welcome Back</h2>
+                    <p>Sign in to access your dashboard</p>
+                </div>
+
+                <form method="POST" class="login-form">
+                    <div class="form-group">
+                        <label for="username">Username</label>
+                        <div class="input-wrapper">
+                            <svg class="input-icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"></path>
+                                <circle cx="12" cy="7" r="4"></circle>
+                            </svg>
+                            <input type="text" id="username" name="username" placeholder="Enter your username" required autofocus>
+                        </div>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="password">Password</label>
+                        <div class="input-wrapper">
+                            <svg class="input-icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                <rect x="3" y="11" width="18" height="11" rx="2" ry="2"></rect>
+                                <path d="M7 11V7a5 5 0 0 1 10 0v4"></path>
+                            </svg>
+                            <input type="password" id="password" name="password" placeholder="Enter your password" required>
+                        </div>
+                    </div>
+
+                    <button type="submit" class="btn-login">Sign In</button>
+                </form>
+
+                <div class="demo-credentials">
+                    <strong>
+                        <span>🎯</span>
+                        <span>Demo Credentials</span>
+                    </strong>
+                    <p>
+                        <span>👤</span>
+                        <span>Username: <code>admin</code></span>
+                    </p>
+                    <p>
+                        <span>🔑</span>
+                        <span>Password: <code>admin123</code></span>
+                    </p>
+                </div>
+
+                <div class="back-link">
+                    <a href="{{ url_for('index') }}">
+                        <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <path d="M19 12H5M12 19l-7-7 7-7"></path>
+                        </svg>
+                        Back to Home
+                    </a>
+                </div>
+            </div>
+        </div>
+    </div>
+</body>
+</html>

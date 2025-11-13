@@ -1,0 +1,662 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AI Waste Management System</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            color: white;
+        }
+
+        /* Navigation */
+        .navbar {
+            background: white;
+            padding: 1.2rem 3rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            box-shadow: 0 4px 20px rgba(0, 0, 0, 0.1);
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+        }
+
+        .navbar-brand {
+            display: flex;
+            align-items: center;
+            gap: 0.75rem;
+            text-decoration: none;
+        }
+
+        .navbar-logo {
+            background: linear-gradient(to bottom right, #1e3a8a, #2563eb);
+            padding: 0.5rem;
+            border-radius: 0.75rem;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            box-shadow: 0 4px 15px rgba(37, 99, 235, 0.3);
+        }
+
+            .navbar-logo svg {
+                width: 32px;
+                height: 32px;
+            }
+
+        .navbar-text {
+            color: #1e3a8a;
+        }
+
+            .navbar-text h1 {
+                font-size: 1.25rem;
+                font-weight: 700;
+                margin-bottom: 0.125rem;
+            }
+
+            .navbar-text p {
+                font-size: 0.75rem;
+                color: #6b7280;
+            }
+
+        .nav-links {
+            display: flex;
+            gap: 2rem;
+            align-items: center;
+        }
+
+            .nav-links a {
+                color: #1e3a8a;
+                text-decoration: none;
+                font-weight: 600;
+                font-size: 1rem;
+                transition: color 0.3s;
+            }
+
+                .nav-links a:hover {
+                    color: #2563eb;
+                }
+
+        .btn-nav-login {
+            background: linear-gradient(to right, #1e3a8a, #2563eb);
+            color: white;
+            padding: 0.625rem 1.75rem;
+            border-radius: 0.75rem;
+            border: none;
+            font-weight: 700;
+            cursor: pointer;
+            transition: all 0.3s;
+            text-decoration: none;
+            display: inline-block;
+            box-shadow: 0 4px 15px rgba(30, 58, 138, 0.3);
+        }
+
+            .btn-nav-login:hover {
+                transform: translateY(-2px);
+                box-shadow: 0 6px 20px rgba(30, 58, 138, 0.4);
+            }
+
+        /* Hero Section */
+        .hero {
+            background: linear-gradient(135deg, #1e3a8a 0%, #2563eb 50%, #3b82f6 100%);
+            min-height: calc(100vh - 80px);
+            display: flex;
+            align-items: center;
+            padding: 3rem;
+            position: relative;
+            overflow: hidden;
+        }
+
+            /* Animated background elements */
+            .hero::before {
+                content: '';
+                position: absolute;
+                width: 500px;
+                height: 500px;
+                background: radial-gradient(circle, rgba(255, 255, 255, 0.1) 0%, transparent 70%);
+                border-radius: 50%;
+                top: -250px;
+                right: -250px;
+                animation: float 6s ease-in-out infinite;
+            }
+
+            .hero::after {
+                content: '';
+                position: absolute;
+                width: 400px;
+                height: 400px;
+                background: radial-gradient(circle, rgba(255, 255, 255, 0.08) 0%, transparent 70%);
+                border-radius: 50%;
+                bottom: -200px;
+                left: -200px;
+                animation: float 8s ease-in-out infinite reverse;
+            }
+
+        @keyframes float {
+            0%, 100% {
+                transform: translateY(0px);
+            }
+
+            50% {
+                transform: translateY(-30px);
+            }
+        }
+
+        .hero-content {
+            max-width: 1400px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 4rem;
+            align-items: center;
+            z-index: 2;
+            position: relative;
+        }
+
+        .hero-text h1 {
+            font-size: 3.5rem;
+            line-height: 1.2;
+            margin-bottom: 1.5rem;
+            font-weight: 700;
+            text-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);
+        }
+
+        .hero-text p {
+            font-size: 1.25rem;
+            line-height: 1.6;
+            margin-bottom: 2.5rem;
+            opacity: 0.95;
+        }
+
+        .hero-buttons {
+            display: flex;
+            gap: 1.2rem;
+        }
+
+        .btn-get-started {
+            background: white;
+            color: #1e3a8a;
+            padding: 1.125rem 2.75rem;
+            border-radius: 0.875rem;
+            border: none;
+            font-weight: 700;
+            font-size: 1.125rem;
+            cursor: pointer;
+            transition: all 0.3s;
+            text-decoration: none;
+            display: inline-block;
+            box-shadow: 0 8px 20px rgba(255, 255, 255, 0.3);
+        }
+
+            .btn-get-started:hover {
+                transform: translateY(-3px);
+                box-shadow: 0 12px 30px rgba(255, 255, 255, 0.4);
+            }
+
+        .btn-learn-more {
+            background: transparent;
+            color: white;
+            padding: 1.125rem 2.75rem;
+            border-radius: 0.875rem;
+            border: 2px solid white;
+            font-weight: 700;
+            font-size: 1.125rem;
+            cursor: pointer;
+            transition: all 0.3s;
+            text-decoration: none;
+            display: inline-block;
+        }
+
+            .btn-learn-more:hover {
+                background: white;
+                color: #1e3a8a;
+            }
+
+        .hero-illustration {
+            position: relative;
+        }
+
+        /* City illustration - Enhanced */
+        .city-container {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 1.5rem;
+            align-items: flex-end;
+            height: 450px;
+        }
+
+        .building {
+            background: linear-gradient(to bottom, rgba(125, 216, 125, 0.9), rgba(90, 165, 90, 1));
+            border-radius: 16px 16px 0 0;
+            position: relative;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.3);
+            animation: buildingFloat 3s ease-in-out infinite;
+        }
+
+            .building:nth-child(1) {
+                height: 300px;
+                animation-delay: 0s;
+            }
+
+            .building:nth-child(2) {
+                height: 370px;
+                animation-delay: 0.3s;
+            }
+
+            .building:nth-child(3) {
+                height: 330px;
+                animation-delay: 0.6s;
+            }
+
+            .building:nth-child(4) {
+                height: 280px;
+                animation-delay: 0.9s;
+            }
+
+        .building-windows {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 0.875rem;
+            padding: 1.5rem;
+        }
+
+        .window {
+            background: rgba(255, 255, 255, 0.4);
+            height: 35px;
+            border-radius: 6px;
+            box-shadow: inset 0 2px 4px rgba(0, 0, 0, 0.1);
+        }
+
+        .tree {
+            position: absolute;
+            bottom: 0;
+            left: 30px;
+            z-index: 10;
+        }
+
+        .tree-trunk {
+            width: 24px;
+            height: 70px;
+            background: linear-gradient(to bottom, #8B4513, #654321);
+            position: absolute;
+            bottom: 0;
+            left: 50%;
+            transform: translateX(-50%);
+            border-radius: 4px;
+        }
+
+        .tree-leaves {
+            width: 110px;
+            height: 110px;
+            background: linear-gradient(to bottom, #5aa55a, #4a8f4a);
+            border-radius: 50%;
+            position: absolute;
+            bottom: 50px;
+            left: 50%;
+            transform: translateX(-50%);
+            box-shadow: 0 8px 20px rgba(0, 0, 0, 0.2);
+        }
+
+        .recycle-bin {
+            position: absolute;
+            bottom: 30px;
+            right: -40px;
+            width: 130px;
+            height: 160px;
+            background: linear-gradient(to bottom, #4a9fd8, #3b82c4);
+            border-radius: 16px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            box-shadow: 0 8px 30px rgba(0, 0, 0, 0.3);
+            animation: binFloat 4s ease-in-out infinite;
+        }
+
+        @keyframes binFloat {
+            0%, 100% {
+                transform: translateY(0px) rotate(0deg);
+            }
+
+            50% {
+                transform: translateY(-15px) rotate(5deg);
+            }
+        }
+
+        .recycle-symbol {
+            width: 70px;
+            height: 70px;
+            background: white;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 2.5rem;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.2);
+        }
+
+        .sun {
+            position: absolute;
+            top: 60px;
+            right: 120px;
+            width: 90px;
+            height: 90px;
+            background: radial-gradient(circle, #FFD93D, #FFC107);
+            border-radius: 50%;
+            box-shadow: 0 0 40px rgba(255, 217, 61, 0.6);
+            animation: pulse 3s ease-in-out infinite;
+        }
+
+        @keyframes pulse {
+            0%, 100% {
+                transform: scale(1);
+            }
+
+            50% {
+                transform: scale(1.05);
+            }
+        }
+
+        .cloud {
+            position: absolute;
+            background: rgba(255, 255, 255, 0.5);
+            border-radius: 50px;
+            animation: cloudFloat 20s linear infinite;
+        }
+
+        .cloud-1 {
+            width: 110px;
+            height: 45px;
+            top: 100px;
+            left: 150px;
+        }
+
+        .cloud-2 {
+            width: 130px;
+            height: 50px;
+            top: 140px;
+            right: 180px;
+            animation-delay: 10s;
+        }
+
+        @keyframes cloudFloat {
+            0% {
+                transform: translateX(0);
+            }
+
+            100% {
+                transform: translateX(50px);
+            }
+        }
+
+        @keyframes buildingFloat {
+            0%, 100% {
+                transform: translateY(0);
+            }
+
+            50% {
+                transform: translateY(-12px);
+            }
+        }
+
+        /* Features Section */
+        .features {
+            background: linear-gradient(to bottom, white, #f9fafb);
+            padding: 5rem 3rem;
+            color: #111827;
+        }
+
+        .features-container {
+            max-width: 1400px;
+            margin: 0 auto;
+        }
+
+        .features-header {
+            text-align: center;
+            margin-bottom: 4rem;
+        }
+
+            .features-header h2 {
+                font-size: 2.75rem;
+                background: linear-gradient(to right, #1e3a8a, #2563eb, #3b82f6);
+                -webkit-background-clip: text;
+                -webkit-text-fill-color: transparent;
+                background-clip: text;
+                margin-bottom: 1rem;
+                font-weight: 700;
+            }
+
+            .features-header p {
+                font-size: 1.25rem;
+                color: #6b7280;
+            }
+
+        .features-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2.5rem;
+        }
+
+        .feature-card {
+            background: white;
+            padding: 2.75rem;
+            border-radius: 1.5rem;
+            text-align: center;
+            transition: all 0.3s;
+            border: 1px solid #e5e7eb;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.05);
+            position: relative;
+            overflow: hidden;
+        }
+
+            .feature-card::before {
+                content: '';
+                position: absolute;
+                top: 0;
+                left: 0;
+                right: 0;
+                height: 4px;
+                background: linear-gradient(to right, #3b82f6, #2563eb);
+                transform: scaleX(0);
+                transition: transform 0.3s;
+            }
+
+            .feature-card:hover::before {
+                transform: scaleX(1);
+            }
+
+            .feature-card:hover {
+                transform: translateY(-10px);
+                box-shadow: 0 20px 40px rgba(0, 0, 0, 0.15);
+            }
+
+        .feature-icon {
+            font-size: 4rem;
+            margin-bottom: 1.5rem;
+            display: inline-block;
+            animation: iconBounce 2s ease-in-out infinite;
+        }
+
+        @keyframes iconBounce {
+            0%, 100% {
+                transform: translateY(0);
+            }
+
+            50% {
+                transform: translateY(-8px);
+            }
+        }
+
+        .feature-card:hover .feature-icon {
+            animation: none;
+            transform: scale(1.1);
+        }
+
+        .feature-card h3 {
+            background: linear-gradient(to right, #1e3a8a, #2563eb);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            margin-bottom: 1rem;
+            font-size: 1.5rem;
+            font-weight: 700;
+        }
+
+        .feature-card p {
+            color: #6b7280;
+            line-height: 1.6;
+            font-size: 1rem;
+        }
+
+        @media (max-width: 768px) {
+            .hero-content {
+                grid-template-columns: 1fr;
+            }
+
+            .hero-text h1 {
+                font-size: 2.25rem;
+            }
+
+            .city-container {
+                height: 300px;
+            }
+
+            .nav-links {
+                gap: 1rem;
+            }
+
+            .navbar {
+                padding: 1rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <nav class="navbar">
+        <a href="{{ url_for('index') }}" class="navbar-brand">
+            <div class="navbar-logo">
+                <svg viewBox="0 0 32 32" fill="none" xmlns="http://www.w3.org/2000/svg">
+                    <path d="M16 8L8 12V20L16 24L24 20V12L16 8Z" fill="white" />
+                    <circle cx="16" cy="16" r="3" fill="#93c5fd" />
+                </svg>
+            </div>
+            <div class="navbar-text">
+                <h1>AI Waste Management</h1>
+                <p>Smart Cities Solution</p>
+            </div>
+        </a>
+        <div class="nav-links">
+            <a href="#features">Features</a>
+            <a href="#about">About</a>
+            <a href="#contact">Contact</a>
+            <a href="{{ url_for('login') }}" class="btn-nav-login">Login</a>
+        </div>
+    </nav>
+
+    <section class="hero">
+        <div class="sun"></div>
+        <div class="cloud cloud-1"></div>
+        <div class="cloud cloud-2"></div>
+
+        <div class="hero-content">
+            <div class="hero-text">
+                <h1>AI-Powered Waste Management for Smart Cities</h1>
+                <p>Transform your city's waste management with cutting-edge AI technology. Optimize collection routes, increase recycling rates, and create a cleaner, more sustainable future.</p>
+                <div class="hero-buttons">
+                    <a href="{{ url_for('login') }}" class="btn-get-started">Get Started →</a>
+                    <a href="#features" class="btn-learn-more">Learn More</a>
+                </div>
+            </div>
+
+            <div class="hero-illustration">
+                <div class="city-container">
+                    <div class="building">
+                        <div class="building-windows">
+                            <div class="window"></div>
+                            <div class="window"></div>
+                            <div class="window"></div>
+                            <div class="window"></div>
+                            <div class="window"></div>
+                            <div class="window"></div>
+                        </div>
+                    </div>
+                    <div class="building">
+                        <div class="building-windows">
+                            <div class="window"></div>
+                            <div class="window"></div>
+                            <div class="window"></div>
+                            <div class="window"></div>
+                            <div class="window"></div>
+                            <div class="window"></div>
+                            <div class="window"></div>
+                            <div class="window"></div>
+                        </div>
+                    </div>
+                    <div class="building">
+                        <div class="building-windows">
+                            <div class="window"></div>
+                            <div class="window"></div>
+                            <div class="window"></div>
+                            <div class="window"></div>
+                            <div class="window"></div>
+                            <div class="window"></div>
+                        </div>
+                    </div>
+                    <div class="building">
+                        <div class="building-windows">
+                            <div class="window"></div>
+                            <div class="window"></div>
+                            <div class="window"></div>
+                            <div class="window"></div>
+                        </div>
+                    </div>
+                </div>
+                <div class="tree">
+                    <div class="tree-leaves"></div>
+                    <div class="tree-trunk"></div>
+                </div>
+                <div class="recycle-bin">
+                    <div class="recycle-symbol">♻️</div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="features" id="features">
+        <div class="features-container">
+            <div class="features-header">
+                <h2>Powerful Features for Smart Cities</h2>
+                <p>Everything you need to manage waste efficiently and sustainably</p>
+            </div>
+            <div class="features-grid">
+                <div class="feature-card">
+                    <div class="feature-icon">🤖</div>
+                    <h3>AI-Powered Analysis</h3>
+                    <p>Advanced machine learning algorithms automatically classify and quantify waste materials from images with high accuracy</p>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon">📊</div>
+                    <h3>Real-time Analytics</h3>
+                    <p>Comprehensive dashboards with live data visualization, trends analysis, and actionable insights for better decision-making</p>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon">🗺️</div>
+                    <h3>Smart Route Planning</h3>
+                    <p>Optimize collection routes using AI to save time, reduce fuel costs, and minimize carbon emissions</p>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon">♻️</div>
+                    <h3>Recycling Intelligence</h3>
+                    <p>Track and improve recycling rates with detailed metrics, identify opportunities, and monitor environmental impact</p>
+                </div>
+            </div>
+        </div>
+    </section>
+</body>
+</html>

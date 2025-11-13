@@ -1,0 +1,641 @@
+﻿{% extends "base.html" %}
+
+{% block title %}Dashboard - AI Waste Management{% endblock %}
+
+{% block extra_css %}
+<style>
+    .dashboard-container {
+        padding: 3rem;
+        max-width: 1400px;
+        margin: 0 auto;
+    }
+
+    .page-header {
+        margin-bottom: 2.5rem;
+    }
+
+        .page-header h1 {
+            font-size: 2.5rem;
+            color: #111827;
+            margin-bottom: 0.5rem;
+            font-weight: 700;
+        }
+
+        .page-header p {
+            color: #6b7280;
+            font-size: 1.125rem;
+        }
+
+    /* Upload Section */
+    .upload-section {
+        background: white;
+        border: 1px solid #e5e7eb;
+        border-radius: 1.5rem;
+        padding: 2.5rem;
+        margin-bottom: 2.5rem;
+        box-shadow: 0 10px 30px rgba(0, 0, 0, 0.05);
+    }
+
+    .upload-header {
+        display: flex;
+        align-items: center;
+        gap: 1rem;
+        margin-bottom: 2rem;
+    }
+
+    .upload-icon-badge {
+        background: linear-gradient(to bottom right, #3b82f6, #2563eb);
+        padding: 0.75rem;
+        border-radius: 1rem;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        box-shadow: 0 4px 15px rgba(59, 130, 246, 0.3);
+    }
+
+        .upload-icon-badge svg {
+            width: 24px;
+            height: 24px;
+            color: white;
+        }
+
+    .upload-header h2 {
+        font-size: 1.75rem;
+        color: #111827;
+        font-weight: 700;
+    }
+
+    .upload-controls {
+        display: flex;
+        align-items: center;
+        gap: 1rem;
+        margin-bottom: 1.5rem;
+    }
+
+    .upload-button {
+        background: linear-gradient(to right, #f97316, #ea580c);
+        color: white;
+        padding: 0.875rem 2rem;
+        border: none;
+        border-radius: 0.75rem;
+        font-weight: 700;
+        cursor: pointer;
+        font-size: 1rem;
+        transition: all 0.3s;
+        box-shadow: 0 4px 15px rgba(249, 115, 22, 0.3);
+    }
+
+        .upload-button:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 6px 20px rgba(249, 115, 22, 0.4);
+        }
+
+    .file-name {
+        color: #6b7280;
+        font-size: 0.875rem;
+    }
+
+    .upload-area {
+        border: 3px dashed #3b82f6;
+        border-radius: 1.5rem;
+        padding: 3.5rem;
+        text-align: center;
+        cursor: pointer;
+        transition: all 0.3s;
+        background: linear-gradient(to bottom right, #dbeafe, #e0e7ff);
+    }
+
+        .upload-area:hover {
+            background: linear-gradient(to bottom right, #bfdbfe, #c7d2fe);
+            border-color: #2563eb;
+            transform: scale(1.01);
+        }
+
+        .upload-area.dragover {
+            background: linear-gradient(to bottom right, #93c5fd, #a5b4fc);
+            transform: scale(1.02);
+            border-color: #1e40af;
+        }
+
+    .upload-icon-large {
+        background: linear-gradient(to bottom right, #3b82f6, #2563eb);
+        width: 80px;
+        height: 80px;
+        border-radius: 1rem;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        margin: 0 auto 1.5rem;
+        box-shadow: 0 8px 20px rgba(59, 130, 246, 0.3);
+    }
+
+        .upload-icon-large svg {
+            width: 40px;
+            height: 40px;
+            color: white;
+        }
+
+    .upload-area p {
+        font-size: 1.125rem;
+        font-weight: 600;
+        color: #111827;
+        margin-bottom: 0.5rem;
+    }
+
+    .upload-text {
+        color: #6b7280;
+        font-size: 0.875rem;
+    }
+
+    #uploadInput {
+        display: none;
+    }
+
+    /* Loading */
+    .loading {
+        text-align: center;
+        padding: 3rem;
+        display: none;
+    }
+
+        .loading.show {
+            display: block;
+        }
+
+    .spinner {
+        border: 4px solid #e5e7eb;
+        border-top: 4px solid #3b82f6;
+        border-radius: 50%;
+        width: 60px;
+        height: 60px;
+        animation: spin 1s linear infinite;
+        margin: 0 auto 1.5rem;
+    }
+
+    @keyframes spin {
+        0% {
+            transform: rotate(0deg);
+        }
+
+        100% {
+            transform: rotate(360deg);
+        }
+    }
+
+    .loading p {
+        color: #6b7280;
+        font-weight: 600;
+    }
+
+    /* Analysis Result */
+    .analysis-result {
+        background: linear-gradient(to bottom right, #d1fae5, #a7f3d0);
+        padding: 2rem;
+        border-radius: 1.5rem;
+        margin-top: 2rem;
+        display: none;
+        border: 1px solid #86efac;
+        box-shadow: 0 8px 20px rgba(34, 197, 94, 0.2);
+    }
+
+        .analysis-result.show {
+            display: block;
+            animation: slideInUp 0.4s ease-out;
+        }
+
+    @keyframes slideInUp {
+        from {
+            transform: translateY(20px);
+            opacity: 0;
+        }
+
+        to {
+            transform: translateY(0);
+            opacity: 1;
+        }
+    }
+
+    .analysis-result h3 {
+        color: #065f46;
+        margin-bottom: 1.5rem;
+        font-size: 1.5rem;
+        display: flex;
+        align-items: center;
+        gap: 0.5rem;
+    }
+
+    .analysis-grid {
+        display: grid;
+        grid-template-columns: repeat(4, 1fr);
+        gap: 1rem;
+    }
+
+    .analysis-item {
+        background: white;
+        padding: 1.25rem;
+        border-radius: 1rem;
+        box-shadow: 0 4px 10px rgba(0, 0, 0, 0.05);
+    }
+
+        .analysis-item strong {
+            color: #374151;
+            display: block;
+            margin-bottom: 0.5rem;
+            font-size: 0.875rem;
+        }
+
+        .analysis-item span {
+            color: #111827;
+            font-size: 1.25rem;
+            font-weight: 700;
+        }
+
+    /* Stats Section */
+    .stats-section {
+        margin-bottom: 2.5rem;
+    }
+
+        .stats-section h2 {
+            font-size: 1.875rem;
+            color: #111827;
+            margin-bottom: 1.5rem;
+            font-weight: 700;
+        }
+
+    .stats-grid {
+        display: grid;
+        grid-template-columns: repeat(3, 1fr);
+        gap: 1.5rem;
+    }
+
+    .stat-card {
+        background: white;
+        border: 1px solid #e5e7eb;
+        border-radius: 1.5rem;
+        padding: 2rem;
+        text-align: center;
+        transition: all 0.3s;
+        box-shadow: 0 4px 15px rgba(0, 0, 0, 0.05);
+        position: relative;
+        overflow: hidden;
+    }
+
+        .stat-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 4px;
+            background: linear-gradient(to right, var(--gradient-from), var(--gradient-to));
+        }
+
+        .stat-card.total {
+            --gradient-from: #3b82f6;
+            --gradient-to: #2563eb;
+        }
+
+        .stat-card.recycled {
+            --gradient-from: #22c55e;
+            --gradient-to: #16a34a;
+        }
+
+        .stat-card.disposed {
+            --gradient-from: #f97316;
+            --gradient-to: #ea580c;
+        }
+
+        .stat-card:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 12px 30px rgba(0, 0, 0, 0.15);
+        }
+
+    .stat-icon {
+        font-size: 3rem;
+        margin-bottom: 1rem;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+    }
+
+    .stat-label {
+        color: #6b7280;
+        font-size: 1rem;
+        margin-bottom: 0.75rem;
+        font-weight: 600;
+    }
+
+    .stat-value {
+        font-size: 2.75rem;
+        font-weight: 700;
+        background: linear-gradient(to right, var(--gradient-from), var(--gradient-to));
+        -webkit-background-clip: text;
+        -webkit-text-fill-color: transparent;
+        background-clip: text;
+    }
+
+    /* Chart Section */
+    .chart-section {
+        background: white;
+        border: 1px solid #e5e7eb;
+        border-radius: 1.5rem;
+        padding: 2.5rem;
+        box-shadow: 0 10px 30px rgba(0, 0, 0, 0.05);
+    }
+
+    .chart-header {
+        display: flex;
+        align-items: center;
+        gap: 1rem;
+        margin-bottom: 2rem;
+    }
+
+    .chart-icon-badge {
+        background: linear-gradient(to bottom right, #3b82f6, #2563eb);
+        padding: 0.75rem;
+        border-radius: 1rem;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        box-shadow: 0 4px 15px rgba(59, 130, 246, 0.3);
+    }
+
+        .chart-icon-badge svg {
+            width: 24px;
+            height: 24px;
+            color: white;
+        }
+
+    .chart-header h2 {
+        font-size: 1.75rem;
+        color: #111827;
+        font-weight: 700;
+    }
+
+    .chart-container {
+        height: 350px;
+    }
+
+    @media (max-width: 1024px) {
+        .stats-grid {
+            grid-template-columns: 1fr;
+        }
+
+        .analysis-grid {
+            grid-template-columns: repeat(2, 1fr);
+        }
+    }
+
+    @media (max-width: 640px) {
+        .analysis-grid {
+            grid-template-columns: 1fr;
+        }
+    }
+</style>
+{% endblock %}
+
+{% block content %}
+<div class="dashboard-container">
+    <div class="page-header">
+        <h1>Dashboard</h1>
+        <p>Upload an image to start AI-powered waste analysis</p>
+    </div>
+
+    <div class="upload-section">
+        <div class="upload-header">
+            <div class="upload-icon-badge">
+                <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path>
+                    <polyline points="17 8 12 3 7 8"></polyline>
+                    <line x1="12" y1="3" x2="12" y2="15"></line>
+                </svg>
+            </div>
+            <h2>Upload Image</h2>
+        </div>
+
+        <div class="upload-controls">
+            <button class="upload-button" onclick="document.getElementById('uploadInput').click()">
+                Choose File
+            </button>
+            <span id="fileName" class="file-name">No file chosen</span>
+        </div>
+
+        <div class="upload-area" id="uploadArea">
+            <input type="file" id="uploadInput" accept="image/*">
+            <div class="upload-icon-large">
+                <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path>
+                    <polyline points="14 2 14 8 20 8"></polyline>
+                    <line x1="12" y1="18" x2="12" y2="12"></line>
+                    <line x1="9" y1="15" x2="15" y2="15"></line>
+                </svg>
+            </div>
+            <p><strong>Click to upload</strong> or drag and drop</p>
+            <p class="upload-text">PNG, JPG, JPEG, GIF (Max 16MB)</p>
+        </div>
+
+        <div class="loading" id="loading">
+            <div class="spinner"></div>
+            <p>Analyzing image with AI...</p>
+        </div>
+
+        <div class="analysis-result" id="analysisResult">
+            <h3>
+                <span>✅</span>
+                <span>Analysis Complete</span>
+            </h3>
+            <div class="analysis-grid" id="resultContent"></div>
+        </div>
+    </div>
+
+    <div class="stats-section">
+        <h2>Waste Data Overview</h2>
+        <div class="stats-grid">
+            <div class="stat-card total">
+                <div class="stat-icon">⚖️</div>
+                <div class="stat-label">Total Waste</div>
+                <div class="stat-value">{{ "%.0f"|format(stats.total_waste) }}Kg</div>
+            </div>
+            <div class="stat-card recycled">
+                <div class="stat-icon">♻️</div>
+                <div class="stat-label">Recycled</div>
+                <div class="stat-value">{{ "%.0f"|format(stats.recycled) }}Kg</div>
+            </div>
+            <div class="stat-card disposed">
+                <div class="stat-icon">🗑️</div>
+                <div class="stat-label">Non-Recycled</div>
+                <div class="stat-value">{{ "%.0f"|format(stats.non_recycled) }}Kg</div>
+            </div>
+        </div>
+    </div>
+
+    <div class="chart-section">
+        <div class="chart-header">
+            <div class="chart-icon-badge">
+                <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <polyline points="22 12 18 12 15 21 9 3 6 12 2 12"></polyline>
+                </svg>
+            </div>
+            <h2>Waste Generation (Last 7 Days)</h2>
+        </div>
+        <div class="chart-container">
+            <canvas id="wasteChart"></canvas>
+        </div>
+    </div>
+</div>
+{% endblock %}
+
+{% block extra_js %}
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+<script>
+    const uploadArea = document.getElementById('uploadArea');
+    const uploadInput = document.getElementById('uploadInput');
+    const loading = document.getElementById('loading');
+    const analysisResult = document.getElementById('analysisResult');
+    const resultContent = document.getElementById('resultContent');
+    const fileName = document.getElementById('fileName');
+
+    uploadInput.addEventListener('change', (e) => {
+        if (e.target.files.length > 0) {
+            fileName.textContent = e.target.files[0].name;
+            handleFileUpload(e.target.files[0]);
+        }
+    });
+
+    uploadArea.addEventListener('click', () => {
+        uploadInput.click();
+    });
+
+    uploadArea.addEventListener('dragover', (e) => {
+        e.preventDefault();
+        uploadArea.classList.add('dragover');
+    });
+
+    uploadArea.addEventListener('dragleave', () => {
+        uploadArea.classList.remove('dragover');
+    });
+
+    uploadArea.addEventListener('drop', (e) => {
+        e.preventDefault();
+        uploadArea.classList.remove('dragover');
+        const files = e.dataTransfer.files;
+        if (files.length > 0) {
+            fileName.textContent = files[0].name;
+            handleFileUpload(files[0]);
+        }
+    });
+
+    function handleFileUpload(file) {
+        const formData = new FormData();
+        formData.append('file', file);
+
+        loading.classList.add('show');
+        analysisResult.classList.remove('show');
+
+        fetch('/upload', {
+            method: 'POST',
+            body: formData
+        })
+        .then(response => response.json())
+        .then(data => {
+            loading.classList.remove('show');
+            if (data.success) {
+                displayAnalysis(data.analysis);
+                setTimeout(() => location.reload(), 3000);
+            } else {
+                alert('Error: ' + (data.error || 'Unknown error'));
+            }
+        })
+        .catch(error => {
+            loading.classList.remove('show');
+            alert('Error uploading file: ' + error);
+        });
+    }
+
+    function displayAnalysis(analysis) {
+        resultContent.innerHTML = `
+            <div class="analysis-item">
+                <strong>Total Waste</strong>
+                <span>${analysis.total_weight}Kg</span>
+            </div>
+            <div class="analysis-item">
+                <strong>Recycled</strong>
+                <span style="color: #16a34a;">${analysis.recyclable_weight}Kg</span>
+            </div>
+            <div class="analysis-item">
+                <strong>Non-Recycled</strong>
+                <span style="color: #ea580c;">${analysis.disposed_weight}Kg</span>
+            </div>
+            <div class="analysis-item">
+                <strong>Location</strong>
+                <span>${analysis.location}</span>
+            </div>
+        `;
+        analysisResult.classList.add('show');
+    }
+
+    // Chart
+    const chartData = {{ chart_data | tojson }};
+    const ctx = document.getElementById('wasteChart').getContext('2d');
+
+    new Chart(ctx, {
+        type: 'line',
+        data: {
+            labels: chartData.map(d => d.date),
+            datasets: [{
+                label: 'Waste Amount (kg)',
+                data: chartData.map(d => d.amount),
+                borderColor: '#3b82f6',
+                backgroundColor: 'rgba(59, 130, 246, 0.1)',
+                tension: 0.4,
+                fill: true,
+                pointRadius: 6,
+                pointHoverRadius: 8,
+                pointBackgroundColor: '#3b82f6',
+                pointBorderColor: '#fff',
+                pointBorderWidth: 3,
+                borderWidth: 3
+            }]
+        },
+        options: {
+            responsive: true,
+            maintainAspectRatio: false,
+            plugins: {
+                legend: {
+                    display: true,
+                    position: 'top',
+                    labels: {
+                        font: { size: 14, weight: '700' },
+                        color: '#111827',
+                        padding: 15
+                    }
+                }
+            },
+            scales: {
+                y: {
+                    beginAtZero: true,
+                    ticks: {
+                        callback: function(value) {
+                            return value + ' kg';
+                        },
+                        font: { size: 12, weight: '600' },
+                        color: '#6b7280'
+                    },
+                    grid: {
+                        color: '#e5e7eb'
+                    }
+                },
+                x: {
+                    ticks: {
+                        font: { size: 12, weight: '600' },
+                        color: '#6b7280'
+                    },
+                    grid: {
+                        display: false
+                    }
+                }
+            }
+        }
+    });
+</script>
+{% endblock %}

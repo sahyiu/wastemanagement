@@ -1,0 +1,310 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{% block title %}AI Waste Management System{% endblock %}</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(to bottom right, #f9fafb, #dbeafe, #e0e7ff);
+            color: #111827;
+            min-height: 100vh;
+        }
+
+        /* Navigation */
+        .navbar {
+            background: linear-gradient(to right, #1e3a8a, #1e40af, #2563eb);
+            padding: 1rem 3rem;
+            box-shadow: 0 10px 30px rgba(30, 58, 138, 0.3);
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+        }
+
+        .navbar-inner {
+            max-width: 1400px;
+            margin: 0 auto;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .navbar-brand {
+            display: flex;
+            align-items: center;
+            gap: 0.75rem;
+            text-decoration: none;
+        }
+
+        .navbar-logo {
+            background: white;
+            padding: 0.5rem;
+            border-radius: 0.75rem;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            box-shadow: 0 4px 15px rgba(255, 255, 255, 0.3);
+        }
+
+            .navbar-logo svg {
+                width: 32px;
+                height: 32px;
+            }
+
+        .navbar-text {
+            color: white;
+        }
+
+            .navbar-text h1 {
+                font-size: 1.25rem;
+                font-weight: 700;
+                margin-bottom: 0.125rem;
+            }
+
+            .navbar-text p {
+                font-size: 0.75rem;
+                color: rgba(255, 255, 255, 0.8);
+            }
+
+        .nav-links {
+            display: flex;
+            gap: 1.5rem;
+            align-items: center;
+        }
+
+            .nav-links a {
+                color: white;
+                text-decoration: none;
+                font-weight: 600;
+                font-size: 1rem;
+                padding: 0.5rem 1rem;
+                border-radius: 0.5rem;
+                transition: all 0.3s;
+                position: relative;
+            }
+
+                .nav-links a:hover,
+                .nav-links a.active {
+                    background: rgba(255, 255, 255, 0.15);
+                }
+
+                    .nav-links a.active::after {
+                        content: '';
+                        position: absolute;
+                        bottom: -0.5rem;
+                        left: 50%;
+                        transform: translateX(-50%);
+                        width: 30%;
+                        height: 3px;
+                        background: white;
+                        border-radius: 2px;
+                    }
+
+        .btn-logout {
+            background: white;
+            color: #1e3a8a;
+            padding: 0.625rem 1.5rem;
+            border-radius: 0.75rem;
+            border: none;
+            font-weight: 700;
+            cursor: pointer;
+            transition: all 0.3s;
+            text-decoration: none;
+            display: inline-block;
+            box-shadow: 0 4px 15px rgba(255, 255, 255, 0.3);
+        }
+
+            .btn-logout:hover {
+                background: #f3f4f6;
+                transform: translateY(-2px);
+                box-shadow: 0 6px 20px rgba(255, 255, 255, 0.4);
+            }
+
+        /* Flash Messages */
+        .flash-messages {
+            position: fixed;
+            top: 100px;
+            right: 20px;
+            z-index: 2000;
+            max-width: 400px;
+        }
+
+        .alert {
+            padding: 1.25rem 1.5rem;
+            margin-bottom: 1rem;
+            border-radius: 1rem;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
+            animation: slideInRight 0.4s ease-out;
+            font-weight: 600;
+            display: flex;
+            align-items: center;
+            gap: 0.75rem;
+        }
+
+        .alert-success {
+            background: linear-gradient(to right, #22c55e, #16a34a);
+            color: white;
+        }
+
+        .alert-error {
+            background: linear-gradient(to right, #ef4444, #dc2626);
+            color: white;
+        }
+
+        .alert::before {
+            content: '✓';
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            width: 24px;
+            height: 24px;
+            background: rgba(255, 255, 255, 0.3);
+            border-radius: 50%;
+            font-weight: 700;
+        }
+
+        .alert-error::before {
+            content: '✕';
+        }
+
+        @keyframes slideInRight {
+            from {
+                transform: translateX(400px);
+                opacity: 0;
+            }
+
+            to {
+                transform: translateX(0);
+                opacity: 1;
+            }
+        }
+
+        @keyframes slideOutRight {
+            from {
+                transform: translateX(0);
+                opacity: 1;
+            }
+
+            to {
+                transform: translateX(400px);
+                opacity: 0;
+            }
+        }
+
+        .container {
+            min-height: calc(100vh - 80px);
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            .navbar {
+                padding: 1rem;
+            }
+
+            .navbar-text h1 {
+                font-size: 1rem;
+            }
+
+            .navbar-text p {
+                display: none;
+            }
+
+            .nav-links {
+                gap: 0.5rem;
+            }
+
+                .nav-links a {
+                    padding: 0.5rem;
+                    font-size: 0.875rem;
+                }
+        }
+
+        {
+            % block extra_css %
+        }
+
+        {
+            % endblock %
+        }
+    </style>
+</head>
+<body>
+    <nav class="navbar">
+        <div class="navbar-inner">
+            <a href="{% if session.user_id %}{{ url_for('dashboard') }}{% else %}{{ url_for('index') }}{% endif %}" class="navbar-brand">
+                <div class="navbar-logo">
+                    <svg viewBox="0 0 32 32" fill="none" xmlns="http://www.w3.org/2000/svg">
+                        <path d="M16 8L8 12V20L16 24L24 20V12L16 8Z" fill="#1e3a8a" />
+                        <circle cx="16" cy="16" r="3" fill="#3b82f6" />
+                    </svg>
+                </div>
+                <div class="navbar-text">
+                    <h1>AI Waste Management</h1>
+                    <p>Smart Cities Solution</p>
+                </div>
+            </a>
+            <div class="nav-links">
+                {% if session.user_id %}
+                <a href="{{ url_for('dashboard') }}" class="{% if request.endpoint == 'dashboard' %}active{% endif %}">Home</a>
+                <a href="{{ url_for('reports') }}" class="{% if request.endpoint == 'reports' %}active{% endif %}">Reports</a>
+                <a href="{{ url_for('manage') }}" class="{% if request.endpoint == 'manage' %}active{% endif %}">Manage</a>
+                <a href="#" class="{% if request.endpoint == 'profile' %}active{% endif %}">Profile</a>
+                <a href="{{ url_for('logout') }}" class="btn-logout">Logout</a>
+                {% else %}
+                <a href="{{ url_for('index') }}">Home</a>
+                <a href="{{ url_for('login') }}" class="btn-logout">Login</a>
+                {% endif %}
+            </div>
+        </div>
+    </nav>
+
+    {% with messages = get_flashed_messages(with_categories=true) %}
+    {% if messages %}
+    <div class="flash-messages">
+        {% for category, message in messages %}
+        <div class="alert alert-{{ category }}">
+            {{ message }}
+        </div>
+        {% endfor %}
+    </div>
+    {% endif %}
+    {% endwith %}
+
+    <div class="container">
+        {% block content %}{% endblock %}
+    </div>
+
+    <script>
+        // Auto-dismiss flash messages
+        setTimeout(() => {
+            document.querySelectorAll('.alert').forEach(alert => {
+                alert.style.animation = 'slideOutRight 0.4s';
+                setTimeout(() => alert.remove(), 400);
+            });
+        }, 4000);
+    </script>
+
+    {% block extra_js %}{% endblock %}
+</body>
+</html>
+```
+
+## 📝 **What Was Wrong:**
+
+The Jinja2 template syntax was broken. Instead of:
+```
+{% block extra_css %}{% endblock %}
+```
+
+You had:
+```
+{
+    % block extra_css %
+}

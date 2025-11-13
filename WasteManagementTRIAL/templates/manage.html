@@ -1,0 +1,786 @@
+﻿{% extends "base.html" %}
+
+{% block title %}Manage Data - AI Waste Management{% endblock %}
+
+{% block extra_css %}
+<style>
+    body {
+        background: linear-gradient(to bottom right, #f9fafb, #dbeafe, #e0e7ff);
+        min-height: 100vh;
+    }
+
+    .manage-container {
+        padding: 3rem;
+        max-width: 1400px;
+        margin: 0 auto;
+    }
+
+    /* Header Section */
+    .manage-header {
+        margin-bottom: 2rem;
+    }
+
+    .header-top {
+        display: flex;
+        justify-content: space-between;
+        align-items: flex-start;
+        margin-bottom: 1.5rem;
+    }
+
+    .header-title-section h1 {
+        font-size: 2.5rem;
+        color: #111827;
+        font-weight: 700;
+        display: flex;
+        align-items: center;
+        gap: 1rem;
+        margin-bottom: 0.5rem;
+    }
+
+    .header-icon {
+        background: linear-gradient(to bottom right, #3b82f6, #2563eb);
+        padding: 0.75rem;
+        border-radius: 1rem;
+        box-shadow: 0 10px 25px rgba(59, 130, 246, 0.3);
+    }
+
+    .header-title-section p {
+        color: #6b7280;
+        font-size: 1.125rem;
+    }
+
+    .header-stats {
+        display: flex;
+        flex-direction: column;
+        align-items: flex-end;
+        gap: 0.75rem;
+    }
+
+    .record-badge {
+        background: linear-gradient(to right, #1e3a8a, #1e40af);
+        color: white;
+        padding: 1rem 2rem;
+        border-radius: 1rem;
+        font-weight: 700;
+        font-size: 1.5rem;
+        box-shadow: 0 10px 25px rgba(30, 58, 138, 0.3);
+    }
+
+    .mini-stats {
+        display: flex;
+        gap: 0.5rem;
+    }
+
+    .mini-stat {
+        background: white;
+        padding: 0.5rem 1rem;
+        border-radius: 0.75rem;
+        box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+        border: 1px solid #e5e7eb;
+    }
+
+        .mini-stat span:first-child {
+            color: #6b7280;
+            font-size: 0.875rem;
+        }
+
+        .mini-stat span:last-child {
+            font-weight: 700;
+            color: #111827;
+        }
+
+        .mini-stat.green span:last-child {
+            color: #16a34a;
+        }
+
+    /* Quick Stats Grid */
+    .quick-stats-grid {
+        display: grid;
+        grid-template-columns: repeat(4, 1fr);
+        gap: 1rem;
+        margin-bottom: 1.5rem;
+    }
+
+    .quick-stat-card {
+        background: linear-gradient(to bottom right, var(--from-color), var(--to-color));
+        border-radius: 0.75rem;
+        padding: 1rem;
+        color: white;
+        box-shadow: 0 8px 20px rgba(0, 0, 0, 0.15);
+    }
+
+        .quick-stat-card.blue {
+            --from-color: #3b82f6;
+            --to-color: #2563eb;
+        }
+
+        .quick-stat-card.green {
+            --from-color: #22c55e;
+            --to-color: #16a34a;
+        }
+
+        .quick-stat-card.orange {
+            --from-color: #f97316;
+            --to-color: #ea580c;
+        }
+
+        .quick-stat-card.purple {
+            --from-color: #a855f7;
+            --to-color: #9333ea;
+        }
+
+        .quick-stat-card p:first-child {
+            opacity: 0.9;
+            font-size: 0.875rem;
+            margin-bottom: 0.25rem;
+        }
+
+        .quick-stat-card p:last-child {
+            font-size: 1.875rem;
+            font-weight: 700;
+        }
+
+    /* Filters Card */
+    .filters-card {
+        background: white;
+        border: 1px solid #e5e7eb;
+        border-radius: 1rem;
+        padding: 1.5rem;
+        margin-bottom: 1.5rem;
+        box-shadow: 0 10px 25px rgba(0, 0, 0, 0.05);
+    }
+
+    .filters-grid {
+        display: grid;
+        grid-template-columns: 2fr 1fr;
+        gap: 1rem;
+        margin-bottom: 1rem;
+    }
+
+    .filter-group label {
+        display: block;
+        margin-bottom: 0.5rem;
+        font-weight: 700;
+        color: #374151;
+        font-size: 0.875rem;
+    }
+
+    .search-wrapper {
+        position: relative;
+    }
+
+    .search-icon {
+        position: absolute;
+        left: 1rem;
+        top: 50%;
+        transform: translateY(-50%);
+        color: #9ca3af;
+        width: 1.25rem;
+        height: 1.25rem;
+    }
+
+    .search-input,
+    .filter-select {
+        width: 100%;
+        padding: 0.75rem 1rem 0.75rem 3rem;
+        border: 2px solid #e5e7eb;
+        border-radius: 0.75rem;
+        font-size: 1rem;
+        background: #f9fafb;
+        transition: all 0.3s;
+    }
+
+    .filter-select {
+        padding-left: 1rem;
+        cursor: pointer;
+    }
+
+        .search-input:focus,
+        .filter-select:focus {
+            outline: none;
+            border-color: #3b82f6;
+            background: white;
+        }
+
+    /* Sort Section */
+    .sort-section {
+        padding-top: 1rem;
+        border-top: 1px solid #e5e7eb;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+    }
+
+    .sort-buttons {
+        display: flex;
+        align-items: center;
+        gap: 0.75rem;
+    }
+
+        .sort-buttons span {
+            font-size: 0.875rem;
+            font-weight: 700;
+            color: #374151;
+        }
+
+    .sort-btn {
+        padding: 0.5rem 1rem;
+        border-radius: 0.5rem;
+        font-weight: 600;
+        cursor: pointer;
+        transition: all 0.3s;
+        background: #f3f4f6;
+        color: #374151;
+        border: none;
+    }
+
+        .sort-btn.active,
+        .sort-btn:hover {
+            background: #1e3a8a;
+            color: white;
+            box-shadow: 0 4px 15px rgba(30, 58, 138, 0.3);
+        }
+
+    .record-count {
+        font-size: 0.875rem;
+        color: #6b7280;
+    }
+
+        .record-count span {
+            font-weight: 700;
+            color: #111827;
+        }
+
+    /* Table */
+    .table-container {
+        background: white;
+        border: 1px solid #e5e7eb;
+        border-radius: 1rem;
+        overflow: hidden;
+        box-shadow: 0 10px 25px rgba(0, 0, 0, 0.05);
+    }
+
+    .data-table {
+        width: 100%;
+        border-collapse: collapse;
+    }
+
+        .data-table thead {
+            background: linear-gradient(to right, #1e3a8a, #1e40af, #1e3a8a);
+        }
+
+        .data-table th {
+            padding: 1.25rem 1.5rem;
+            text-align: left;
+            font-weight: 700;
+            text-transform: uppercase;
+            font-size: 0.75rem;
+            letter-spacing: 0.05em;
+            color: white;
+        }
+
+        .data-table td {
+            padding: 1.25rem 1.5rem;
+            border-bottom: 1px solid #e5e7eb;
+        }
+
+        .data-table tbody tr {
+            transition: all 0.2s;
+        }
+
+            .data-table tbody tr:hover {
+                background: linear-gradient(to right, #dbeafe, #e0e7ff);
+            }
+
+            .data-table tbody tr:last-child td {
+                border-bottom: none;
+            }
+
+    /* Table Badges and Elements */
+    .id-badge {
+        background: linear-gradient(to right, #3b82f6, #2563eb);
+        color: white;
+        padding: 0.5rem 1rem;
+        border-radius: 9999px;
+        font-weight: 700;
+        font-size: 0.875rem;
+        box-shadow: 0 4px 10px rgba(59, 130, 246, 0.3);
+        display: inline-block;
+    }
+
+    .cell-with-icon {
+        display: flex;
+        align-items: center;
+        gap: 0.5rem;
+    }
+
+    .cell-icon {
+        width: 1rem;
+        height: 1rem;
+        color: #3b82f6;
+    }
+
+        .cell-icon.green {
+            color: #16a34a;
+        }
+
+        .cell-icon.orange {
+            color: #ea580c;
+        }
+
+        .cell-icon.gray {
+            color: #9ca3af;
+        }
+
+    .cell-text {
+        font-weight: 700;
+        color: #111827;
+    }
+
+        .cell-text.large {
+            font-size: 1.125rem;
+        }
+
+        .cell-text.green {
+            color: #16a34a;
+        }
+
+        .cell-text.orange {
+            color: #ea580c;
+        }
+
+        .cell-text.gray {
+            color: #4b5563;
+        }
+
+    /* Recyclable Badge */
+    .recyclable-badge {
+        padding: 0.5rem 1rem;
+        border-radius: 9999px;
+        font-size: 0.875rem;
+        font-weight: 700;
+        display: inline-flex;
+        align-items: center;
+        gap: 0.25rem;
+        box-shadow: 0 4px 10px rgba(0, 0, 0, 0.15);
+    }
+
+        .recyclable-badge.high {
+            background: linear-gradient(to right, #22c55e, #16a34a);
+            color: white;
+        }
+
+        .recyclable-badge.medium {
+            background: linear-gradient(to right, #eab308, #ca8a04);
+            color: white;
+        }
+
+        .recyclable-badge.low {
+            background: linear-gradient(to right, #ef4444, #dc2626);
+            color: white;
+        }
+
+    /* Action Buttons */
+    .action-buttons {
+        display: flex;
+        gap: 0.5rem;
+        justify-content: center;
+    }
+
+    .btn-action {
+        padding: 0.75rem;
+        border: none;
+        border-radius: 0.75rem;
+        cursor: pointer;
+        transition: all 0.3s;
+        box-shadow: 0 4px 15px rgba(0, 0, 0, 0.15);
+    }
+
+        .btn-action:hover {
+            transform: scale(1.1);
+            box-shadow: 0 6px 20px rgba(0, 0, 0, 0.2);
+        }
+
+    .btn-view {
+        background: linear-gradient(to right, #3b82f6, #2563eb);
+    }
+
+    .btn-delete {
+        background: linear-gradient(to right, #ef4444, #dc2626);
+    }
+
+    .btn-action svg {
+        width: 1.25rem;
+        height: 1.25rem;
+        color: white;
+    }
+
+    /* Empty State */
+    .no-data {
+        text-align: center;
+        padding: 5rem 2rem;
+        background: white;
+        border: 1px solid #e5e7eb;
+        border-radius: 1rem;
+        margin-top: 1.5rem;
+        box-shadow: 0 10px 25px rgba(0, 0, 0, 0.05);
+    }
+
+    .no-data-icon {
+        font-size: 4rem;
+        margin-bottom: 1.5rem;
+    }
+
+    .no-data h3 {
+        color: #111827;
+        margin-bottom: 0.5rem;
+        font-size: 1.5rem;
+        font-weight: 700;
+    }
+
+    .no-data p {
+        color: #6b7280;
+        margin-bottom: 1.5rem;
+    }
+
+    .btn-clear-filters {
+        background: #1e3a8a;
+        color: white;
+        padding: 0.75rem 1.5rem;
+        border-radius: 0.75rem;
+        border: none;
+        font-weight: 700;
+        cursor: pointer;
+        transition: all 0.3s;
+    }
+
+        .btn-clear-filters:hover {
+            background: #1e40af;
+        }
+
+    @media (max-width: 1024px) {
+        .quick-stats-grid {
+            grid-template-columns: repeat(2, 1fr);
+        }
+
+        .filters-grid {
+            grid-template-columns: 1fr;
+        }
+
+        .header-top {
+            flex-direction: column;
+            gap: 1.5rem;
+        }
+
+        .header-stats {
+            align-items: flex-start;
+            width: 100%;
+        }
+    }
+</style>
+{% endblock %}
+
+{% block content %}
+<div class="manage-container">
+    <!-- Header -->
+    <div class="manage-header">
+        <div class="header-top">
+            <div class="header-title-section">
+                <h1>
+                    <div class="header-icon">
+                        <svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                            <polygon points="22 3 2 3 10 12.46 10 19 14 21 14 12.46 22 3"></polygon>
+                        </svg>
+                    </div>
+                    <span>Manage Waste Data</span>
+                </h1>
+                <p>View, filter, and manage all waste collection records</p>
+            </div>
+            <div class="header-stats">
+                <div class="record-badge">{{ data|length }} Records</div>
+                <div class="mini-stats">
+                    <div class="mini-stat">
+                        <span>Total: </span>
+                        <span>{{ "%.0f"|format(data|sum(attribute='total_waste')) }}Kg</span>
+                    </div>
+                    <div class="mini-stat green">
+                        <span>Avg Rate: </span>
+                        <span>{{ "%.0f"|format(data|sum(attribute='recyclable_percentage') / data|length if data|length > 0 else 0) }}%</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Quick Stats Grid -->
+    <div class="quick-stats-grid">
+        <div class="quick-stat-card blue">
+            <p>Collections</p>
+            <p>{{ data|length }}</p>
+        </div>
+        <div class="quick-stat-card green">
+            <p>Recycled</p>
+            <p>{{ "%.0f"|format(data|sum(attribute='recyclable')) }}Kg</p>
+        </div>
+        <div class="quick-stat-card orange">
+            <p>Disposed</p>
+            <p>{{ "%.0f"|format(data|sum(attribute='disposed')) }}Kg</p>
+        </div>
+        <div class="quick-stat-card purple">
+            <p>Locations</p>
+            <p>{{ data|map(attribute='barangay')|unique|list|length }}</p>
+        </div>
+    </div>
+
+    {% if data %}
+    <!-- Filters Card -->
+    <div class="filters-card">
+        <div class="filters-grid">
+            <div class="filter-group">
+                <label>Search Records</label>
+                <div class="search-wrapper">
+                    <svg class="search-icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <circle cx="11" cy="11" r="8"></circle>
+                        <path d="m21 21-4.35-4.35"></path>
+                    </svg>
+                    <input type="text" id="searchInput" class="search-input" placeholder="Search by barangay, date, or amount..." onkeyup="filterTable()">
+                </div>
+            </div>
+            <div class="filter-group">
+                <label>Filter by Location</label>
+                <select id="barangayFilter" class="filter-select" onchange="filterTable()">
+                    <option value="all">All Barangays</option>
+                    {% for barangay in data|map(attribute='barangay')|unique|sort %}
+                    <option value="{{ barangay }}">{{ barangay }}</option>
+                    {% endfor %}
+                </select>
+            </div>
+        </div>
+        <div class="sort-section">
+            <div class="sort-buttons">
+                <span>Sort by:</span>
+                <button class="sort-btn active" onclick="sortTable('date')">Date</button>
+                <button class="sort-btn" onclick="sortTable('total')">Total Waste</button>
+                <button class="sort-btn" onclick="sortTable('percentage')">Recycle Rate</button>
+            </div>
+            <div class="record-count">
+                Showing <span id="recordCount">{{ data|length }}</span> of <span>{{ data|length }}</span> records
+            </div>
+        </div>
+    </div>
+
+    <!-- Table -->
+    <div class="table-container">
+        <table class="data-table" id="dataTable">
+            <thead>
+                <tr>
+                    <th>ID</th>
+                    <th>BARANGAY</th>
+                    <th>DATE RECORDED</th>
+                    <th>TOTAL WASTE</th>
+                    <th>RECYCLABLE</th>
+                    <th>DISPOSED</th>
+                    <th>RECYCLE RATE</th>
+                    <th style="text-align: center;">ACTIONS</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for record in data %}
+                <tr>
+                    <td>
+                        <span class="id-badge">#{{ record.id }}</span>
+                    </td>
+                    <td>
+                        <div class="cell-with-icon">
+                            <svg class="cell-icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                <path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0Z"></path>
+                                <circle cx="12" cy="10" r="3"></circle>
+                            </svg>
+                            <span class="cell-text">{{ record.barangay }}</span>
+                        </div>
+                    </td>
+                    <td>
+                        <div class="cell-with-icon">
+                            <svg class="cell-icon gray" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                <rect x="3" y="4" width="18" height="18" rx="2" ry="2"></rect>
+                                <line x1="16" y1="2" x2="16" y2="6"></line>
+                                <line x1="8" y1="2" x2="8" y2="6"></line>
+                                <line x1="3" y1="10" x2="21" y2="10"></line>
+                            </svg>
+                            <span class="cell-text gray">{{ record.date_recorded.strftime('%b %d, %Y %I:%M%p') }}</span>
+                        </div>
+                    </td>
+                    <td>
+                        <div class="cell-with-icon">
+                            <svg class="cell-icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                <line x1="12" y1="20" x2="12" y2="10"></line>
+                                <line x1="18" y1="20" x2="18" y2="4"></line>
+                                <line x1="6" y1="20" x2="6" y2="16"></line>
+                            </svg>
+                            <span class="cell-text large">{{ record.total_waste }}Kg</span>
+                        </div>
+                    </td>
+                    <td>
+                        <div class="cell-with-icon">
+                            <svg class="cell-icon green" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                <path d="M16 16v2a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2v2"></path>
+                                <circle cx="12" cy="12" r="4"></circle>
+                                <path d="M17 12h5"></path>
+                            </svg>
+                            <span class="cell-text green">{{ record.recyclable }}Kg</span>
+                        </div>
+                    </td>
+                    <td>
+                        <div class="cell-with-icon">
+                            <svg class="cell-icon orange" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                <polyline points="3 6 5 6 21 6"></polyline>
+                                <path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6m3 0V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"></path>
+                            </svg>
+                            <span class="cell-text orange">{{ record.disposed }}Kg</span>
+                        </div>
+                    </td>
+                    <td>
+                        {% if record.recyclable_percentage >= 60 %}
+                        <span class="recyclable-badge high">
+                            🌟 {{ record.recyclable_percentage }}%
+                        </span>
+                        {% elif record.recyclable_percentage >= 40 %}
+                        <span class="recyclable-badge medium">
+                            ⚠️ {{ record.recyclable_percentage }}%
+                        </span>
+                        {% else %}
+                        <span class="recyclable-badge low">
+                            ❌ {{ record.recyclable_percentage }}%
+                        </span>
+                        {% endif %}
+                    </td>
+                    <td>
+                        <div class="action-buttons">
+                            {% if record.image_path %}
+                            <a href="{{ url_for('static', filename='uploads/' + record.image_path) }}" class="btn-action btn-view" target="_blank">
+                                <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                    <path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"></path>
+                                    <circle cx="12" cy="12" r="3"></circle>
+                                </svg>
+                            </a>
+                            {% endif %}
+                            <a href="{{ url_for('delete_record', id=record.id) }}" class="btn-action btn-delete" onclick="return confirm('⚠️ Delete this record?\n\nBarangay: {{ record.barangay }}\nDate: {{ record.date_recorded.strftime('%Y-%m-%d') }}\nTotal: {{ record.total_waste }}kg')">
+                                <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                    <polyline points="3 6 5 6 21 6"></polyline>
+                                    <path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6m3 0V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"></path>
+                                </svg>
+                            </a>
+                        </div>
+                    </td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </div>
+
+    <!-- Empty State (shown by JS when filtered) -->
+    <div class="no-data" id="noDataMessage" style="display: none;">
+        <div class="no-data-icon">🔍</div>
+        <h3>No Records Found</h3>
+        <p>Try adjusting your search or filter criteria</p>
+        <button class="btn-clear-filters" onclick="clearFilters()">Clear Filters</button>
+    </div>
+
+    {% else %}
+    <div class="no-data">
+        <div class="no-data-icon">📭</div>
+        <h3>No Data Available</h3>
+        <p>Upload images in the Dashboard to start collecting waste data.</p>
+        <a href="{{ url_for('dashboard') }}" style="background: #1e3a8a; color: white; padding: 0.75rem 1.5rem; border-radius: 0.75rem; text-decoration: none; display: inline-block; font-weight: 700;">Go to Dashboard →</a>
+    </div>
+    {% endif %}
+</div>
+{% endblock %}
+
+{% block extra_js %}
+<script>
+    let currentSort = 'date';
+
+    function filterTable() {
+        const searchInput = document.getElementById('searchInput').value.toUpperCase();
+        const barangayFilter = document.getElementById('barangayFilter').value;
+        const table = document.getElementById('dataTable');
+        const tr = table.getElementsByTagName('tr');
+        let visibleCount = 0;
+
+        for (let i = 1; i < tr.length; i++) {
+            const td = tr[i].getElementsByTagName('td');
+            let textValue = '';
+            let barangayValue = '';
+
+            for (let j = 0; j < td.length; j++) {
+                if (td[j]) {
+                    textValue += td[j].textContent || td[j].innerText;
+                    if (j === 1) {
+                        barangayValue = td[j].textContent || td[j].innerText;
+                    }
+                }
+            }
+
+            const matchesSearch = textValue.toUpperCase().indexOf(searchInput) > -1;
+            const matchesBarangay = barangayFilter === 'all' || barangayValue.includes(barangayFilter);
+
+            if (matchesSearch && matchesBarangay) {
+                tr[i].style.display = '';
+                visibleCount++;
+            } else {
+                tr[i].style.display = 'none';
+            }
+        }
+
+        document.getElementById('recordCount').textContent = visibleCount;
+
+        const noDataMessage = document.getElementById('noDataMessage');
+        const tableContainer = document.querySelector('.table-container');
+        if (visibleCount === 0) {
+            noDataMessage.style.display = 'block';
+            tableContainer.style.display = 'none';
+        } else {
+            noDataMessage.style.display = 'none';
+            tableContainer.style.display = 'block';
+        }
+    }
+
+    function sortTable(type) {
+        currentSort = type;
+        const table = document.getElementById('dataTable');
+        const tbody = table.getElementsByTagName('tbody')[0];
+        const rows = Array.from(tbody.getElementsByTagName('tr'));
+
+        // Update button states
+        document.querySelectorAll('.sort-btn').forEach(btn => btn.classList.remove('active'));
+        event.target.classList.add('active');
+
+        rows.sort((a, b) => {
+            let aValue, bValue;
+
+            if (type === 'date') {
+                aValue = a.cells[0].textContent.replace('#', '');
+                bValue = b.cells[0].textContent.replace('#', '');
+                return parseInt(bValue) - parseInt(aValue);
+            } else if (type === 'total') {
+                aValue = parseFloat(a.cells[3].textContent.replace('Kg', ''));
+                bValue = parseFloat(b.cells[3].textContent.replace('Kg', ''));
+                return bValue - aValue;
+            } else if (type === 'percentage') {
+                aValue = parseInt(a.cells[6].textContent.match(/\d+/)[0]);
+                bValue = parseInt(b.cells[6].textContent.match(/\d+/)[0]);
+                return bValue - aValue;
+            }
+        });
+
+        rows.forEach(row => tbody.appendChild(row));
+    }
+
+    function clearFilters() {
+        document.getElementById('searchInput').value = '';
+        document.getElementById('barangayFilter').value = 'all';
+        filterTable();
+    }
+</script>
+{% endblock %}
